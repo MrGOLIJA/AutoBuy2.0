@@ -1,10 +1,16 @@
 #include "BuyBot.h"
 #include "DataBase.h"
+#include <cstdlib>
+#include <stdexcept>
 
 BuyBot::BuyBot(BuyUser* user,DataBase* db) {
 	this->cDB = db;
 	this->user = user;
-	bot = new Bot("TOKEN");
+	const char* token = std::getenv("TELEGRAM_BOT_TOKEN");
+	if (!token || !*token) {
+		throw std::runtime_error("Не задана переменная окружения TELEGRAM_BOT_TOKEN");
+	}
+	bot = new Bot(token);
 	manager = new MessageManager(bot,db,user);
 }
 

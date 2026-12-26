@@ -4,7 +4,7 @@
 
 DataBase::DataBase(std::string nameDB){
 	db = QSqlDatabase::addDatabase("QSQLITE");
-	db.setDatabaseName("autobuy.db");
+	db.setDatabaseName(QString::fromStdString(nameDB));
 	if (db.open()) {
 		query = QSqlQuery(db);
 		CreateTable();
@@ -17,7 +17,6 @@ DataBase::~DataBase() {
 void DataBase::CreateTable() {
 	query.exec(R"(CREATE TABLE IF NOT EXISTS users(
 			id INTEGER PRIMARY KEY AUTOINCREMENT,
-			time
 			name TEXT,
 			chatID INTEGER,
 			balance INTEGER,
